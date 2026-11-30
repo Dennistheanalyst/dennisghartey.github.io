@@ -73,7 +73,7 @@ This project offers a comprehensive guide to advanced Excel techniques for data 
 
 
 **Dashboard Overview:** 
-![BANK OPERATIONS](BANK OPERATIONS DASHBOARD.jpg)
+![BANK OPERATIONS](BANKOPERATIONSDASHBOARD.jpg)
 
 
 
