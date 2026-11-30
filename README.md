@@ -10,7 +10,7 @@ The projects highlight my strengths in data cleaning, analysis, visualisation, r
 
 **Project Overview**
 
-**Title:** [Retail Sales Data](https://github.com/Dennistheanalyst/dennistheanalyst.github.io/blob/main/retail_sales_data%20Excel.xlsx)
+**Title:** [BANK OPERATIONS DATASET]https://github.com/Dennistheanalyst/dennisghartey.github.io/blob/main/BANK%20OPERATIONS%20DATASET.xlsx
 
 **Tools Used:** Microsoft Excel (Power Query for data cleaning, Coditional Formating, Pivot Tables, Slicers, use of slicers, Pivot Charts, Timeline, shapes, Shape format)
 
