@@ -242,44 +242,48 @@ FROM Customer_Activity
 
 Microsoft Excel was used to explore the dataset and identify important patterns in customer transactions and payment performance.
 Using Pivot Tables, I investigated the following areas:
-**Payment Method Analysis**
-*Identified the most frequently used payment methods.*
-*Compared customer usage across different payment methods.*
-*Examined customer preferences in payment channels.*
-**Transaction Status & Failure Analysis**
-*Analysed the number of customers associated with each transaction status.*
-*Examined the distribution of successful, declined and failed transactions.*
-*Investigated the reasons recorded for unsuccessful transactions.*
-**Regional Performance**
-*Compared transaction statuses across geographical regions.*
-*Identified regional differences in payment outcomes.*
-*Examined where unsuccessful transactions were more prevalent.*
-**Customer Type Analysis**
-*Examined transaction activity across different customer types.*
-*Compared customer transaction behaviour between segments.*
-*Identified differences in transaction distribution across customer categories.*
-**Customer Label & Transaction Rate Analysis**
-*Analysed transaction rates across different customer labels.*
-*Compared transaction activity between customer categories.*
-*Investigated variations in payment activity across customer segments.*
+### Payment Method Analysis
+- *Identified the most frequently used payment methods.*
+- *Compared customer usage across different payment methods.*
+- *Examined customer preferences in payment channels.*
+
+  ### Transaction Status & Failure Analysis
+- *Analysed the number of customers associated with each transaction status.*
+- *Examined the distribution of successful, declined and failed transactions.*
+- *Investigated the reasons recorded for unsuccessful transactions.*
+
+### Regional Performance
+- *Compared transaction statuses across geographical regions.*
+- *Identified regional differences in payment outcomes.*
+- *Examined where unsuccessful transactions were more prevalent.*
+
+### Customer Type Analysis
+- *Examined transaction activity across different customer types.*
+- *Compared customer transaction behaviour between segments.*
+- *Identified differences in transaction distribution across customer categories.*
+
+### Customer Label & Transaction Rate Analysis
+- *Analysed transaction rates across different customer labels.*
+- *Compared transaction activity between customer categories.*
+- *Investigated variations in payment activity across customer segments.*
 
 **Data Visualisation – Excel and Power BI**
 Excel and Power BI is used to develop interactive dashboards to communicate key performance indicators, trends and business insights.
 Planned dashboard sections:
-*Executive Performance Overview.*
-*Payment Method & Transaction Performance.*
-*Regional & Customer Segment Analysis.*
-*Customer Activity & Inactivity.*
-*Operational Efficiency & SLA Performance.*
-*Customer Complaints & Experience.*
+- *Executive Performance Overview.*
+- *Payment Method & Transaction Performance.*
+- *Regional & Customer Segment Analysis.*
+- *Customer Activity & Inactivity.*
+- *Operational Efficiency & SLA Performance.*
+- *Customer Complaints & Experience.*
 
 **EXPECTED BUSINESS OUTCOMES**: 
-Improve payment approval performance.
-Identify payment channels and merchant segments requiring attention.
-Detect potential customer inactivity and retention risks.
-Improve operational case management and SLA compliance.
-Identify recurring customer complaints and service improvement opportunities.
-Strengthen data quality and operational performance monitoring.
+- Improve payment approval performance.
+- Identify payment channels and merchant segments requiring attention.
+- Detect potential customer inactivity and retention risks.
+- Improve operational case management and SLA compliance.
+- Identify recurring customer complaints and service improvement opportunities.
+- Strengthen data quality and operational performance monitoring.
 
 
 **Dashboard Overview:** 
