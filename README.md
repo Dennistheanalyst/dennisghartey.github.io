@@ -62,13 +62,14 @@ Planned analytical areas include:
 - *Operational case resolution and SLA performance.*
 - *Customer complaint patterns and resolution outcomes.*
 
-**CODE**
-
+### CODE
 create database my_project;
 
 --Total number of Transactions
+```SQL
 SELECT COUNT(*)
 FROM [dbo].[Transactions$] Total_Number_Transactions
+```
 
 --Total number of Approved Transactions by new customers
 SELECT COUNT(*) AS Approved_Customers
