@@ -16,37 +16,42 @@ The dataset covers a simulated operational period beginning in April 2025.
 
 **Tools AND TECHNOLOGIES:** 
 
-*Microsoft Excel:* Data analysis using Excel.
+- *Microsoft Excel:* Data analysis using Excel.
 
-*SQL SERVER:* Data querying and manipulation using SQL.
+- *SQL SERVER:* Data querying and manipulation using SQL.
 
-*POWER BI:* Business intelligence and dashboard development using Power BI.
+- *POWER BI:* Business intelligence and dashboard development using Power BI.
 
-*GITHUB:* Project documentation, version control and portfolio presentation
+- *GITHUB:* Project documentation, version control and portfolio presentation
 
 **Project Description:** An end-to-end data analytics project investigating card payment performance, merchant activity, customer inactivity, transaction failures and operational efficiency using Excel, SQL Server and Power BI. The project focuses on transforming raw payment operations data into actionable business insights to support performance monitoring, service improvement and data-driven decision-making.
 
 **BUSINESS OBJECTIVES**: 
-*Payment Performance*: What proportion of transactions are approved, declined or failed, and how does performance vary over time?
-*Transaction Failures*: Which payment channels, merchant industries and transaction categories experience the highest failure rates?
-*Merchant Performance*: Which merchants demonstrate the strongest and weakest payment performance?
-*Customer Activity*: How many customers have become inactive, and what patterns can be identified in their transaction behaviour?
-*Operational Efficiency*: How effectively are operational cases managed and resolved against their expected service-level targets?
-*Customer Experience*: What are the main drivers of customer complaints, and how efficiently are complaints resolved?
+
+- *Payment Performance*: What proportion of transactions are approved, declined or failed, and how does performance vary over time?
+- *Transaction Failures*: Which payment channels, merchant industries and transaction categories experience the highest failure rates?
+- *Merchant Performance*: Which merchants demonstrate the strongest and weakest payment performance?
+- *Customer Activity*: How many customers have become inactive, and what patterns can be identified in their transaction behaviour?
+- *Operational Efficiency*: How effectively are operational cases managed and resolved against their expected service-level targets?
+- *Customer Experience*: What are the main drivers of customer complaints, and how efficiently are complaints resolved?
 
 # ANALYTICAL APPROACH:
+
 **Data Quality Assessment: Excel**
+
 The first stage focuses on understanding the structure, reliability and completeness of the raw dataset.
 Activities include:
-*Assessing data completeness and consistency.*
-*Identifying duplicate transaction records.*
-*Investigating missing values and invalid transaction amounts.*
-*Identifying inconsistent transaction statuses and complaint categories.*
-*Investigating future-dated transactions.*
-*Documenting data quality issues and corrective actions.*
+- *Assessing data completeness and consistency.*
+- *Identifying duplicate transaction records.*
+- *Investigating missing values and invalid transaction amounts.*
+- *Identifying inconsistent transaction statuses and complaint categories.*
+- *Investigating future-dated transactions.*
+- *Documenting data quality issues and corrective actions.*
 
 **Data Exploration & Analysis – SQL Server and Excel**
+
 **SQL Server Data Analysis**
+
 SQL Server is used to conduct investigations and develop more detailed analytical insights.
 Planned analytical areas include:
 - *Transaction volumes and payment approval rates.*
@@ -58,7 +63,9 @@ Planned analytical areas include:
 - *Customer complaint patterns and resolution outcomes.*
 
 **CODE**
+
 create database my_project;
+
 --Total number of Transactions
 SELECT COUNT(*)
 FROM [dbo].[Transactions$] Total_Number_Transactions
