@@ -1,5 +1,108 @@
 # DATA ANALYTICS PORTFOLIO 
 
+/*
+===============================================================================
+PROJECT: Acquiring Operations & Payments Performance Analysis
+DATABASE: my_project
+DIALECT: Microsoft SQL Server (T-SQL)
+
+PURPOSE
+Analyse payment transactions, merchant performance, payment channels,
+operational case resolution and customer inactivity.
+
+EXPECTED TABLES
+    dbo.Transactions$
+    dbo.Customers$
+    dbo.Merchants$
+    dbo.OperationalCases$
+
+NOTES
+- This script assumes the four tables have already been imported into my_project.
+- The customer inactivity analysis uses 30 September 2026 as the reporting
+  end date and treats customers with no transaction in the preceding 90 days
+  as inactive.
+- The final customer inactivity rate uses the Customers table as its
+  denominator, including customers with no recorded transactions.
+===============================================================================
+*/
+
+-- 1. DATABASE SETUP
+IF DB_ID(N'my_project') IS NULL
+BEGIN
+    CREATE DATABASE my_project;
+END;
+GO
+
+USE my_project;
+GO
+
+
+/*=============================================================================
+  2. OVERALL TRANSACTION PERFORMANCE
+=============================================================================*/
+
+-- Total number of transactions
+SELECT
+    COUNT(*) AS Total_Number_Of_Transactions
+FROM dbo.[Transactions$];
+
+
+-- Approved transactions made by customers with a tenure of less than 6 months
+-- Note: this counts transactions, not distinct customers.
+SELECT
+    COUNT(*) AS Approved_Transactions_New_Customers
+FROM dbo.[Transactions$] AS T
+INNER JOIN dbo.[Customers$] AS C
+    ON T.CustomerID = C.CustomerID
+WHERE T.TransactionStatus = 'Approved'
+  AND C.TenureBand = '<6 months';
+
+
+-- Failed and declined transactions made by customers with a tenure of less
+-- than 6 months. Note: this counts transactions, not distinct customers.
+SELECT
+    COUNT(*) AS Failed_And_Declined_Transactions_New_Customers
+FROM dbo.[Transactions$] AS T
+INNER JOIN dbo.[Customers$] AS C
+    ON T.CustomerID = C.CustomerID
+WHERE T.TransactionStatus IN ('Failed', 'Declined')
+  AND C.TenureBand = '<6 months';
+
+
+/*=============================================================================
+  3. MERCHANT PERFORMANCE
+=============================================================================*/
+
+-- Merchant with the lowest approval rate
+SELECT TOP (1)
+    M.MerchantID,
+    M.MerchantName,
+    M.Region,
+    M.Industry,
+    COUNT(*) AS Total_Transactions,
+    SUM(CASE WHEN T.TransactionStatus = 'Approved' THEN 1 ELSE 0 END)
+        AS Approved_Transactions,
+    CAST(
+        100.0 * SUM(CASE WHEN T.TransactionStatus = 'Approved' THEN 1 ELSE 0 END)
+        / NULLIF(COUNT(*), 0)
+        AS DECIMAL(10, 2)
+    ) AS Approval_Rate_Percent
+FROM dbo.[Merchants$] AS M
+INNER JOIN dbo.[Transactions$] AS T
+    ON M.MerchantID = T.MerchantID
+GROUP BY
+    M.MerchantID,
+    M.MerchantName,
+    M.Region,
+    M.Industry
+ORDER BY Approval_Rate_Percent ASC;
+
+
+
+
+
+
+
 **Welcome to my data analytics portfolio.
 This portfolio showcases a selection of projects demonstrating my ability to analyse data, identify trends and patterns, and translate insights into meaningful business recommendations. Using Excel, SQL, and Power BI, I have worked with data to develop reports and dashboards, investigate business performance, and support data-driven decision-making.
 The projects highlight my strengths in data cleaning, analysis, visualisation, reporting, and problem-solving, with a focus on turning complex data into clear and actionable insights.**
