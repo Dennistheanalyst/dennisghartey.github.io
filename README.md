@@ -72,20 +72,24 @@ FROM [dbo].[Transactions$] Total_Number_Transactions
 ```
 
 --Total number of Approved Transactions by new customers
+```SQL
 SELECT COUNT(*) AS Approved_Customers
 FROM[dbo].[Transactions$] T
 LEFT JOIN [dbo].[Customers$] C
 ON T.[CustomerID] = C.[CustomerID]
 WHERE [TransactionStatus] = 'Approved' AND [TenureBand] = '<6 months'
+```
 
+```SQL
 SELECT COUNT(*) AS Failed_Customers_Status
 FROM[dbo].[Transactions$] T
 LEFT JOIN [dbo].[Customers$] C
 ON T.[CustomerID] = C.[CustomerID]
 WHERE [TransactionStatus] IN ('Failed', 'Declined') AND [TenureBand] = '<6 months'
-
+```
 
 --which merchants have the lowest approval rate
+```SQL
 SELECT TOP(1)M.[MerchantID], COUNT(*) AS Tota_Transactions,M.[MerchantName],M.[Region], M.[Industry],
 SUM(CASE WHEN [TransactionStatus] = 'Approved' then 1 ELSE 0 END) AS Approved_Transactions,
 ROUND(100*SUM(CASE WHEN [TransactionStatus] = 'Approved' then 1 ELSE 0 END)/COUNT(*),2) AS Approved_rate
@@ -94,8 +98,10 @@ LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
 GROUP BY M.[MerchantID],M.[MerchantName],M.[Region], M.[Industry]
 ORDER BY Approved_rate ASC
+```
 
 -- Which Merchant have the highest failure rate
+```SQL
 SELECT TOP(1)M. [MerchantID], COUNT(*) AS Total_Transactons,M.[MerchantName],M.[Region], M.[Industry],
 SUM(CASE WHEN [TransactionStatus] = 'Failed' THEN 1 ELSE 0 END) AS Faild_Transactons,
 ROUND(100*SUM(CASE WHEN [TransactionStatus] = 'Failed' THEN 1 ELSE 0 END)/COUNT(*),2) AS Faild_Rate
@@ -104,8 +110,10 @@ LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
 GROUP BY M. [MerchantID],M.[MerchantName],M.[Region], M.[Industry]
 ORDER BY Faild_Rate DESC
+```
 
 --Which Merchant may be loosing most Revenue
+```SQL
 SELECT TOP(1)M. [MerchantID], COUNT(*) AS Total_Transactions,M.[MerchantName],M.[Region], M.[Industry],
 SUM(CASE WHEN [TransactionStatus] ='Failed' THEN 1 ELSE 0 END) AS Failed_Transactions,
 ROUND(SUM(CASE WHEN [TransactionStatus] ='Failed' THEN [Amount] ELSE 0  END),2) 
@@ -116,8 +124,10 @@ LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
 GROUP BY M.[MerchantID],M.[MerchantName],M.[Region], M.[Industry]
 ORDER BY M.[MerchantID] DESC
+```
 
 --Is user unavailability affecting a particular merchant?
+```SQL
 SELECT TOP(9)M.[MerchantID], COUNT(*) AS Total_Transactions,M.[MerchantName],
 SUM(CASE WHEN [FailureReason] = 'Issuer Unavailable' THEN 1 END) AS Issuer_Unavailability_Reason,
 SUM(CASE WHEN  [TransactionStatus]= 'Failed' THEN 1 ELSE 0 END) AS Total_Failures,
@@ -130,9 +140,10 @@ LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
 GROUP BY M.[MerchantID], M.[MerchantName]
 ORDER BY Issuer_Unavailability_Reason DESC
-
+```
 
 --Which payment channels are experiencing the most unsuccessful transactions
+```SQL
 SELECT [Channel],
 COUNT(*) AS Total_Transactions,
 SUM(CASE WHEN [TransactionStatus] = 'Approved' THEN 1 ELSE 0 END) AS Successful_Transactions,
@@ -140,8 +151,10 @@ SUM(CASE WHEN [TransactionStatus] IN ('Declined' , 'Failed') THEN 1 ELSE 0 END) 
 FROM [dbo].[Transactions$]
 GROUP BY [Channel]
 ORDER BY Total_Transactions
+```
 
 --Which Regions are experiencing the most unsuccessful transactions
+```SQL
 SELECT M.[Industry], count(M.[Industry]) AS Total_Transactions,
 SUM(CASE WHEN [TransactionStatus] = 'Approved' THEN 1 ELSE 0 END) AS Approved_Transactions,
 SUM(CASE WHEN [TransactionStatus] IN ('Declined','Failed') THEN 1 ELSE 0 END) AS Unsuccesful_Transactions
@@ -150,30 +163,37 @@ INNER JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
 GROUP BY M.[Industry]
 ORDER BY Unsuccesful_Transactions DESC
-
+```
 
 --number of operational cases that do not get resolved within 24 hours
+```SQL
 SELECT COUNT(*) Untimely_Resolution
 FROM [dbo].[OperationalCases$]
 WHERE [CaseStatus] = 'Resolved'
 AND [ResolutionDate] > DATEADD(HOUR, 24, [CaseDate])
+```
 
 --number of operational cases
+```SQL
 select Count(*) as number_of_operational_case
 from [dbo].[OperationalCases$]
+```
 
---CUSTOMER CHHURN
+### CUSTOMER CHHURN
 --The last Transaction date for each customer
+```SQL
 SELECT C.[CustomerID],
 MAX(T.[TransactionDate]) AS Last_Transaction_Date
 FROM [dbo].[Customers$] C
 INNER JOIN [dbo].[Transactions$] T
 ON C.[CustomerID] = T.[CustomerID]
 GROUP BY C.[CustomerID];
+```
 
 --Find customers who have been inactive for a while given that their last transaction date is less than
 --'2026-07-02'
 
+```SQL
 WITH Customer_Activity AS 
 (SELECT C.[CustomerID],
 MAX(T.[TransactionDate]) AS Last_Transaction_Date
@@ -185,11 +205,13 @@ GROUP BY C.[CustomerID])
 SELECT *
 FROM Customer_Activity
 WHERE Last_Transaction_Date < '2026-07-02';
+```
 
---Calculate the customer chhurn rate
+### Calculate the customer chhurn rate
 
 --number of inactive customers for the past 90days given that my reporting end date is '30-09-2026'
 --number of inactive customers for the past 90days 
+```SQL
 WITH Customer_Activity AS (
 
 SELECT [CustomerID], MAX([TransactionDate]) AS Last_Transaction_Date
@@ -199,9 +221,10 @@ GROUP BY [CustomerID]
 SELECT COUNT(*) AS Total_inactive_Customers
 FROM Customer_Activity
 WHERE Last_Transaction_Date < '2026-07-02'
-
+```
 
 --Calculate Customer Churn Rate
+```SQL
 WITH Customer_Activity AS (
 
 SELECT [CustomerID], MAX([TransactionDate]) AS Last_Transaction_Date
@@ -215,6 +238,7 @@ CAST(
 100*SUM(CASE WHEN Last_Transaction_Date < '2026-07-02'
 THEN 1 ELSE 0 END)/COUNT(*) AS DECIMAL(10,2)) AS Inactivity_Rate
 FROM Customer_Activity
+```
 
 Microsoft Excel was used to explore the dataset and identify important patterns in customer transactions and payment performance.
 Using Pivot Tables, I investigated the following areas:
