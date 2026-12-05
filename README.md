@@ -15,9 +15,13 @@ The projects highlight my strengths in data cleaning, analysis, visualisation, r
 The dataset covers a simulated operational period beginning in April 2025.
 
 **Tools AND TECHNOLOGIES:** 
+
 *Microsoft Excel:* Data profiling, quality assessment and initial data preparation  
+
 *SQL SERVER:* Data cleaning, transformation, querying and analytical investigations
+
 *POWER BI*
+
 *GITHUB:* Project documentation, version control and portfolio presentation
 
 **Project Description:** An end-to-end data analytics project investigating card payment performance, merchant activity, customer inactivity, transaction failures and operational efficiency using Excel, SQL Server and Power BI. The project focuses on transforming raw payment operations data into actionable business insights to support performance monitoring, service improvement and data-driven decision-making.
