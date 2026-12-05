@@ -16,11 +16,11 @@ The dataset covers a simulated operational period beginning in April 2025.
 
 **Tools AND TECHNOLOGIES:** 
 
-*Microsoft Excel:* Data profiling, quality assessment and initial data preparation  
+*Microsoft Excel:* Data analysis using Excel.
 
-*SQL SERVER:* Data cleaning, transformation, querying and analytical investigations
+*SQL SERVER:* Data querying and manipulation using SQL.
 
-*POWER BI*
+*POWER BI:* Business intelligence and dashboard development using Power BI.
 
 *GITHUB:* Project documentation, version control and portfolio presentation
 
@@ -32,7 +32,7 @@ The dataset covers a simulated operational period beginning in April 2025.
 *Merchant Performance*: Which merchants demonstrate the strongest and weakest payment performance?
 *Customer Activity*: How many customers have become inactive, and what patterns can be identified in their transaction behaviour?
 *Operational Efficiency*: How effectively are operational cases managed and resolved against their expected service-level targets?
-*Customer Experienc*e: What are the main drivers of customer complaints, and how efficiently are complaints resolved?
+*Customer Experience*: What are the main drivers of customer complaints, and how efficiently are complaints resolved?
 
 # ANALYTICAL APPROACH:
 **Data Quality Assessment: Excel**
@@ -49,13 +49,13 @@ Activities include:
 **SQL Server Data Analysis**
 SQL Server is used to conduct investigations and develop more detailed analytical insights.
 Planned analytical areas include:
-*Transaction volumes and payment approval rates.*
-*Declined and failed payment investigations.*
-*Payment method and regional performance.*
-*Merchant performance analysis.*
-*Customer inactivity and transaction recency.*
-*Operational case resolution and SLA performance.*
-*Customer complaint patterns and resolution outcomes.*
+_ *Transaction volumes and payment approval rates.*
+_ *Declined and failed payment investigations.*
+_ *Payment method and regional performance.*
+_ *Merchant performance analysis.*
+_ *Customer inactivity and transaction recency.*
+_ *Operational case resolution and SLA performance.*
+_ *Customer complaint patterns and resolution outcomes.*
 
 **CODE**
 create database my_project;
