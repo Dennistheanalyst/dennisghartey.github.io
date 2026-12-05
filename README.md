@@ -49,13 +49,13 @@ Activities include:
 **SQL Server Data Analysis**
 SQL Server is used to conduct investigations and develop more detailed analytical insights.
 Planned analytical areas include:
-_ *Transaction volumes and payment approval rates.*
-_ *Declined and failed payment investigations.*
-_ *Payment method and regional performance.*
-_ *Merchant performance analysis.*
-_ *Customer inactivity and transaction recency.*
-_ *Operational case resolution and SLA performance.*
-_ *Customer complaint patterns and resolution outcomes.*
+- *Transaction volumes and payment approval rates.*
+- *Declined and failed payment investigations.*
+- *Payment method and regional performance.*
+- *Merchant performance analysis.*
+- *Customer inactivity and transaction recency.*
+- *Operational case resolution and SLA performance.*
+- *Customer complaint patterns and resolution outcomes.*
 
 **CODE**
 create database my_project;
