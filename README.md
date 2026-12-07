@@ -1,10 +1,10 @@
 # DATA ANALYTICS PORTFOLIO 
 
-**Welcome to my data analytics portfolio.
+**Welcome to my data analytics portfolio.**
 This portfolio showcases a selection of projects demonstrating my ability to analyse data, identify trends and patterns, and translate insights into meaningful business recommendations. Using Excel, SQL, and Power BI, I have worked with data to develop reports and dashboards, investigate business performance, and support data-driven decision-making.
-The projects highlight my strengths in data cleaning, analysis, visualisation, reporting, and problem-solving, with a focus on turning complex data into clear and actionable insights.**
+The projects highlight my strengths in data cleaning, analysis, visualisation, reporting, and problem-solving, with a focus on turning complex data into clear and actionable insights.
 
-# BANK OPERATIONS PROJECT
+# BANK PERFORMANCE AND OPERATIONS PROJECT
 
 **Project Overview**
 
@@ -34,6 +34,14 @@ The dataset covers a simulated operational period beginning in April 2025.
 - *Customer Activity*: How many customers have become inactive, and what patterns can be identified in their transaction behaviour?
 - *Operational Efficiency*: How effectively are operational cases managed and resolved against their expected service-level targets?
 - *Customer Experience*: What are the main drivers of customer complaints, and how efficiently are complaints resolved?
+
+**EXPECTED BUSINESS OUTCOMES**: 
+- Improve payment approval performance.
+- Identify payment channels and merchant segments requiring attention.
+- Detect potential customer inactivity and retention risks.
+- Improve operational case management and SLA compliance.
+- Identify recurring customer complaints and service improvement opportunities.
+- Strengthen data quality and operational performance monitoring.
 
 # ANALYTICAL APPROACH:
 
@@ -267,7 +275,7 @@ Using Pivot Tables, I investigated the following areas:
 - *Compared transaction activity between customer categories.*
 - *Investigated variations in payment activity across customer segments.*
 
-**Data Visualisation – Excel and Power BI**
+### Data Visualisation – Excel and Power BI
 Excel and Power BI is used to develop interactive dashboards to communicate key performance indicators, trends and business insights.
 Planned dashboard sections:
 - *Executive Performance Overview.*
@@ -277,14 +285,15 @@ Planned dashboard sections:
 - *Operational Efficiency & SLA Performance.*
 - *Customer Complaints & Experience.*
 
-**EXPECTED BUSINESS OUTCOMES**: 
-- Improve payment approval performance.
-- Identify payment channels and merchant segments requiring attention.
-- Detect potential customer inactivity and retention risks.
-- Improve operational case management and SLA compliance.
-- Identify recurring customer complaints and service improvement opportunities.
-- Strengthen data quality and operational performance monitoring.
-
+### KEY FINDINGS 
+- The higest payment method by customers is 38.1% which majorly involves the use of debit card
+- Debit card has got a strong payment performance of 92%, which suggest that the vast majority of debit card transactions are successfully authorized. 7.83% of transactions aare unsuccess . This represent a potential opportunity to improve payment conversion.
+- Further investigation prooved that user unavailability is the second major contribution to both declined and failed transactions(0.82 and 0.62 respectively) after insufficient funs. Hence the need for improvement.
+- North west has the highest level of declined and failed transactions and that should also be looked at.
+- Individual transaction count are higher than that of businesses with 91.02% compared to 8.98
+- Transactions instore is the major form of transactions.
+- Majorly, there is a probllem of user unavailability accross board. A major opprtunity for improvement.
+- 
 
 **Dashboard Overview:** 
 ![BANK_OPERATIONS](BANK_OPERATIONS_DASHBOARD.png)
