@@ -59,17 +59,60 @@ Activities include:
 
 **Data Exploration & Analysis – SQL Server and Excel**
 
+Microsoft Excel was used to explore the dataset and identify important patterns in customer transactions and payment performance.
+Using Pivot Tables, I investigated the following areas:
+
+### Payment Method Analysis
+- *Identified the most frequently used payment methods.*
+- *Compared customer usage across different payment methods.*
+- *Examined customer preferences in payment channels.*
+
+  ### Transaction Status & Failure Analysis
+- *Analysed the number of customers associated with each transaction status.*
+- *Examined the distribution of successful, declined and failed transactions.*
+- *Investigated the reasons recorded for unsuccessful transactions.*
+
+### Regional Performance
+- *Compared transaction statuses across geographical regions.*
+- *Identified regional differences in payment outcomes.*
+- *Examined where unsuccessful transactions were more prevalent.*
+
+### Customer Type Analysis
+- *Examined transaction activity across different customer types.*
+- *Compared customer transaction behaviour between segments.*
+- *Identified differences in transaction distribution across customer categories.*
+
+### Customer Label & Transaction Rate Analysis
+- *Analysed transaction rates across different customer labels.*
+- *Compared transaction activity between customer categories.*
+- *Investigated variations in payment activity across customer segments.*
+
+
+
+### KEY FINDINGS - EXCEL ANALYSIS
+**Payment Method Performance**
+- Debit cards represent the highest proportion of customer payment methods, accounting for 38.1% of payment method usage.
+- Debit card transactions demonstrate a strong approval performance of 92%, indicating that the vast majority of these transactions are successfully authorised.
+- However, 7.83% of debit card transactions were unsuccessful, highlighting an opportunity to improve payment conversion and reduce transaction failures.
+
+**Transaction Failure Analysis**
+- Insufficient funds emerged as the leading reason for unsuccessful transactions.
+- User unavailability was identified as the second-largest contributing factor to both declined and failed transactions, accounting for 0.82 and 0.62 respectively, based on the analysis.
+- This suggests that customer availability and payment completion may be important areas for further investigation and potential service improvements.
+
+**Regional Transaction Performance**
+- The North West recorded the highest levels of declined and failed transactions among the regions analysed.
+- This identifies a potential regional performance concern that warrants further investigation to understand the underlying causes and determine whether targeted interventions are required.
+
+**Customer Type Analysis**
+- Individual customers account for 91.02% of transactions, compared with 8.98% for business customers.
+- This indicates that individual customers represent the dominant segment of transaction activity.
+
+
 **SQL Server Data Analysis**
 
-SQL Server is used to conduct investigations and develop more detailed analytical insights.
-Planned analytical areas include:
-- *Transaction volumes and payment approval rates.*
-- *Declined and failed payment investigations.*
-- *Payment method and regional performance.*
-- *Merchant performance analysis.*
-- *Customer inactivity and transaction recency.*
-- *Operational case resolution and SLA performance.*
-- *Customer complaint patterns and resolution outcomes.*
+SQL Server was used to conduct deeper investigations into payment performance, merchant-level performance, transaction failures, customer activity and operational efficiency.
+The analysis focused on identifying performance gaps, understanding potential revenue exposure and investigating areas that could benefit from operational improvements.
 
 ### CODE
 create database my_project;
@@ -113,7 +156,7 @@ ORDER BY Approved_rate ASC
 ```SQL
 SELECT TOP(1)M. [MerchantID], COUNT(*) AS Total_Transactons,M.[MerchantName],M.[Region], M.[Industry],
 SUM(CASE WHEN [TransactionStatus] = 'Failed' THEN 1 ELSE 0 END) AS Faild_Transactons,
-ROUND(100*SUM(CASE WHEN [TransactionStatus] = 'Failed' THEN 1 ELSE 0 END)/COUNT(*),2) AS Faild_Rate
+ROUND(100*SUM(CASE WHEN [TransactionStatus] = 'Failed' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS Faild_Rate
 FROM [dbo].[Merchants$] M
 LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
@@ -159,18 +202,18 @@ SUM(CASE WHEN [TransactionStatus] = 'Approved' THEN 1 ELSE 0 END) AS Successful_
 SUM(CASE WHEN [TransactionStatus] IN ('Declined' , 'Failed') THEN 1 ELSE 0 END) AS Unsuccessful_Transactions
 FROM [dbo].[Transactions$]
 GROUP BY [Channel]
-ORDER BY Total_Transactions
+ORDER BY Unsuccessful_Transactions
 ```
 
 --Which Regions are experiencing the most unsuccessful transactions
 ```SQL
-SELECT M.[Industry], count(M.[Industry]) AS Total_Transactions,
+SELECT M.[Region], count(M.[Industry]) AS Total_Transactions,
 SUM(CASE WHEN [TransactionStatus] = 'Approved' THEN 1 ELSE 0 END) AS Approved_Transactions,
 SUM(CASE WHEN [TransactionStatus] IN ('Declined','Failed') THEN 1 ELSE 0 END) AS Unsuccesful_Transactions
 FROM [dbo].[Merchants$] M
-INNER JOIN [dbo].[Transactions$] T
+LEFT JOIN [dbo].[Transactions$] T
 ON M.[MerchantID] = T.[MerchantID]
-GROUP BY M.[Industry]
+GROUP BY M.[Region]
 ORDER BY Unsuccesful_Transactions DESC
 ```
 
@@ -188,13 +231,13 @@ select Count(*) as number_of_operational_case
 from [dbo].[OperationalCases$]
 ```
 
-### CUSTOMER CHHURN
+### CUSTOMER CHURN
 --The last Transaction date for each customer
 ```SQL
 SELECT C.[CustomerID],
 MAX(T.[TransactionDate]) AS Last_Transaction_Date
 FROM [dbo].[Customers$] C
-INNER JOIN [dbo].[Transactions$] T
+LEFT JOIN [dbo].[Transactions$] T
 ON C.[CustomerID] = T.[CustomerID]
 GROUP BY C.[CustomerID];
 ```
@@ -207,7 +250,7 @@ WITH Customer_Activity AS
 (SELECT C.[CustomerID],
 MAX(T.[TransactionDate]) AS Last_Transaction_Date
 FROM [dbo].[Customers$] C
-INNER JOIN [dbo].[Transactions$] T
+LEFT JOIN [dbo].[Transactions$] T
 ON C.[CustomerID] = T.[CustomerID]
 GROUP BY C.[CustomerID])
 
@@ -249,32 +292,46 @@ THEN 1 ELSE 0 END)/COUNT(*) AS DECIMAL(10,2)) AS Inactivity_Rate
 FROM Customer_Activity
 ```
 
-Microsoft Excel was used to explore the dataset and identify important patterns in customer transactions and payment performance.
-Using Pivot Tables, I investigated the following areas:
-### Payment Method Analysis
-- *Identified the most frequently used payment methods.*
-- *Compared customer usage across different payment methods.*
-- *Examined customer preferences in payment channels.*
+### Key Findings – SQL Server Analysis
+**New Customer Payment Performance**
+- Investigated approved, declined and failed transactions among customers with less than six months of tenure.
+- The analysis provides a basis for assessing whether newer customers experience different payment outcomes compared with more established customers.
+- This could help identify opportunities to improve the payment experience and onboarding journey for new customers.
 
-  ### Transaction Status & Failure Analysis
-- *Analysed the number of customers associated with each transaction status.*
-- *Examined the distribution of successful, declined and failed transactions.*
-- *Investigated the reasons recorded for unsuccessful transactions.*
+###  Merchant Payment Performance
+- Investigated merchants with the lowest transaction approval rates.
+- Identified the need to monitor merchant-level payment performance to detect businesses experiencing consistently lower approval rates.
+- Examined merchant failure rates to identify potential areas requiring further investigation.
 
-### Regional Performance
-- *Compared transaction statuses across geographical regions.*
-- *Identified regional differences in payment outcomes.*
-- *Examined where unsuccessful transactions were more prevalent.*
+### Failed Transaction Value and Revenue Exposure
+- Analysed the financial value associated with failed transactions across merchants.
+- Investigated the average value of unsuccessful payments to understand the potential financial exposure associated with payment failures.
+- This provides an opportunity to prioritise merchants and transaction categories based on the financial significance of unsuccessful payments.
 
-### Customer Type Analysis
-- *Examined transaction activity across different customer types.*
-- *Compared customer transaction behaviour between segments.*
-- *Identified differences in transaction distribution across customer categories.*
+### Payment Channel Performance
+- Compared transaction volumes, successful payments and unsuccessful payments across different payment channels.
+- The analysis provides insight into which channels contribute most to unsuccessful transaction volumes.
+- This can help prioritise payment channel monitoring and identify areas for service improvement.
 
-### Customer Label & Transaction Rate Analysis
-- *Analysed transaction rates across different customer labels.*
-- *Compared transaction activity between customer categories.*
-- *Investigated variations in payment activity across customer segments.*
+### Merchant Industry Performance
+- Examined transaction outcomes across different merchant industries.
+- Compared approved transactions against declined and failed transactions.
+- This provides a basis for identifying industries experiencing weaker payment performance and investigating possible contributing factors.
+
+### Operational Efficiency
+- Investigated the number of operational cases that remained unresolved beyond 24 hours before resolution.
+- Compared the number of delayed resolutions against total operational cases.
+- This analysis provides an initial indication of operational turnaround performance and highlights the importance of monitoring resolution times.
+
+### Customer Inactivity Analysis
+- Calculated the most recent transaction date for individual customers.
+- Identified customers whose last recorded transaction occurred before 2 July 2026, using 30 September 2026 as the reporting end date and a 90-day inactivity threshold.
+- Calculated the proportion of customers meeting the inactivity definition to establish a customer inactivity indicator.
+- This analysis can support customer retention investigations and help identify potential opportunities to re-engage inactive customers.
+
+### Overall Business Implications
+The SQL analysis extends the initial Excel investigation by examining payment performance at merchant, industry, channel and customer levels. It also introduces financial and operational considerations, including failed transaction value, issuer unavailability, delayed case resolution and customer inactivity. These areas provide a foundation for developing targeted recommendations to improve payment authorisation, operational efficiency and customer retention.
+
 
 ### Data Visualisation – Excel and Power BI
 Excel and Power BI is used to develop interactive dashboards to communicate key performance indicators, trends and business insights.
@@ -285,16 +342,6 @@ Planned dashboard sections:
 - *Customer Activity & Inactivity.*
 - *Operational Efficiency & SLA Performance.*
 - *Customer Complaints & Experience.*
-
-### KEY FINDINGS 
-- The higest payment method by customers is 38.1% which majorly involves the use of debit card
-- Debit card has got a strong payment performance of 92%, which suggest that the vast majority of debit card transactions are successfully authorized. 7.83% of transactions aare unsuccess . This represent a potential opportunity to improve payment conversion.
-- Further investigation prooved that user unavailability is the second major contribution to both declined and failed transactions(0.82 and 0.62 respectively) after insufficient funs. Hence the need for improvement.
-- North west has the highest level of declined and failed transactions and that should also be looked at.
-- Individual transaction count are higher than that of businesses with 91.02% compared to 8.98
-- Transactions instore is the major form of transactions.
-- Majorly, there is a probllem of user unavailability accross board. A major opprtunity for improvement.
-- 
 
 **Dashboard Overview:** 
 ![BANK_OPERATIONS](BANK_OPERATIONS_DASHBOARD.png)
