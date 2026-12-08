@@ -9,7 +9,7 @@ The projects highlight my strengths in data cleaning, analysis, visualisation, r
 
 **Project Overview**
 
-**Title:** [BANK OPERATIONS DATASET]https://github.com/Dennistheanalyst/dennisghartey.github.io/blob/main/BANK%20OPERATIONS%20DATASET.xlsx
+**Title:** [BANK OPERATIONS DATASET](https://github.com/Dennistheanalyst/dennisghartey.github.io/blob/main/BANK%20OPERATIONS%20DATASET.xlsx)
 
 **DATASET:** The project uses a synthetic card payment operations dataset containing transaction, customer, merchant, operational case, employee, complaint, service-level and date information.
 
