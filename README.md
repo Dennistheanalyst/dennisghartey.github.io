@@ -44,7 +44,7 @@ The dataset covers a simulated operational period beginning in April 2025.
 - Identify recurring customer complaints and service improvement opportunities.
 - Strengthen data quality and operational performance monitoring.
 
-# ANALYTICAL APPROACH:
+## ANALYTICAL APPROACH:
 
 **Data Quality Assessment: Excel**
 
@@ -67,7 +67,7 @@ Using Pivot Tables, I investigated the following areas:
 - *Compared customer usage across different payment methods.*
 - *Examined customer preferences in payment channels.*
 
-  ### Transaction Status & Failure Analysis
+### Transaction Status & Failure Analysis
 - *Analysed the number of customers associated with each transaction status.*
 - *Examined the distribution of successful, declined and failed transactions.*
 - *Investigated the reasons recorded for unsuccessful transactions.*
@@ -89,7 +89,7 @@ Using Pivot Tables, I investigated the following areas:
 
 
 
-### KEY FINDINGS - EXCEL ANALYSIS
+## KEY FINDINGS - EXCEL ANALYSIS
 **Payment Method Performance**
 - Debit cards represent the highest proportion of customer payment methods, accounting for 38.1% of payment method usage.
 - Debit card transactions demonstrate a strong approval performance of 92%, indicating that the vast majority of these transactions are successfully authorised.
@@ -292,7 +292,7 @@ THEN 1 ELSE 0 END)/COUNT(*) AS DECIMAL(10,2)) AS Inactivity_Rate
 FROM Customer_Activity
 ```
 
-### Key Findings – SQL Server Analysis
+## Key Findings – SQL Server Analysis
 **New Customer Payment Performance**
 - Investigated approved, declined and failed transactions among customers with less than six months of tenure.
 - The analysis provides a basis for assessing whether newer customers experience different payment outcomes compared with more established customers.
@@ -342,6 +342,21 @@ Planned dashboard sections:
 - *Customer Activity & Inactivity.*
 - *Operational Efficiency & SLA Performance.*
 - *Customer Complaints & Experience.*
+
+
+## RECOMMENDATIONS
+- Improve debit card approval performance, currently at 92%.
+- Investigate user unavailability, contributing 0.82% of declined and 0.62% of failed transactions.
+- Investigate insufficient funds, the leading reason for unsuccessful transactions.
+- Review North West payment performance, which recorded the highest levels of declined and failed transactions.
+- Strengthen in-store payment monitoring, as in-store transactions are the dominant transaction type.
+- Develop targeted customer engagement strategies, considering individuals account for 91.02% of transactions.
+- Review payment methods to address the 7.83% unsuccessful debit card transaction rate.
+
+
+## CONCLUSION
+This project analysed card payment performance, customer behaviour, merchant activity and operational efficiency using Excel and SQL Server. The findings highlighted opportunities to improve payment approval rates, reduce unsuccessful transactions, address issuer unavailability, strengthen regional and merchant performance, and improve customer retention.
+Overall, the project demonstrates how data analytics can transform raw data into actionable business insights, supporting informed decision-making, improved operational efficiency and better customer experiences. The next stage will involve developing Power BI dashboards to monitor key performance indicators and communicate the findings effectively.
 
 **Dashboard Overview:** 
 ![BANK_OPERATIONS](BANK_OPERATIONS_DASHBOARD.png)
